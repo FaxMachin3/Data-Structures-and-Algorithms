@@ -7,11 +7,14 @@ function maxArea(height: number[]): number {
     let maxArea = -1;
 
     while (lo < hi) {
+        maxArea = Math.max(
+            maxArea,
+            Math.min(height[lo], height[hi]) * (hi - lo)
+        );
+
         if (height[lo] <= height[hi]) {
-            maxArea = Math.max(maxArea, height[lo] * (hi - lo));
             lo++;
         } else {
-            maxArea = Math.max(maxArea, height[hi] * (hi - lo));
             hi--;
         }
     }
