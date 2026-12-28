@@ -2,27 +2,24 @@
 
 function minLights(lights: number[]): number {
     const n = lights.length;
-    const cummulativeSum = new Int32Array(n);
+    const diff = new Int32Array(n + 3);
 
     for (let i = 0; i < n; i++) {
         const v = lights[i];
-        if (v <= 0) continue;
-        const left = Math.max(0, i - v)
-        const right = Math.min(n - 1, i + v)
-        cummulativeSum[left] += 1
-        if (right + 1 < n) cummulativeSum[right + 1] -= 1
+        if (v === 0) continue;
+        diff[Math.max(0, i - v)]++;
+        diff[Math.min(n, i + v + 1)]--;
     }
 
-    for (let i = 1; i < n; i++) {
-        cummulativeSum[i] += cummulativeSum[i - 1]
-    }
-
+    let active = 0;
     let minLights = 0;
 
     for (let i = 0; i < n; i++) {
-        if (cummulativeSum[i] === 0) {
+        active += diff[i];
+        if (active === 0) {
             minLights++;
-            i += 2 // i++ adds 1
+            active++;
+            diff[i + 3]--;
         }
     }
 
